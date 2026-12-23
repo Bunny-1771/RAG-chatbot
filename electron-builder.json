@@ -1,0 +1,53 @@
+{
+  "appId": "com.foliorag.desktop",
+  "productName": "Folio RAG",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "electron/**/*",
+    "dist/**/*",
+    "server.ts",
+    "server/**/*",
+    "shared/**/*",
+    "package.json"
+  ],
+  "extraResources": [
+    {
+      "from": "server.ts",
+      "to": "server.ts"
+    },
+    {
+      "from": "server",
+      "to": "server"
+    },
+    {
+      "from": "shared",
+      "to": "shared"
+    },
+    {
+      "from": "dist",
+      "to": "dist"
+    }
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      },
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ],
+    "artifactName": "${productName}-${version}-${arch}.${ext}"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Folio RAG"
+  }
+}
